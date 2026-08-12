@@ -1,0 +1,42 @@
+{% extends "emails/base_email.html" %}
+{% block content %}
+<h2 style="margin:0 0 6px;font-size:20px;color:#153228;font-family:Georgia,serif;">Appointment Request Received</h2>
+<p style="margin:0 0 20px;font-size:14px;line-height:1.7;color:#3a3a32;">
+  Dear {{ appt.full_name }}, thank you for choosing Aastha Nature Cure Clinic.
+  We've received your appointment request and our care coordinator will call
+  or email you shortly to confirm your slot.
+</p>
+
+<div style="margin:20px 0;padding:20px 22px;background:#f0f7f3;border-radius:12px;border:1px solid #dbeee2;">
+  <p style="margin:0 0 12px;font-size:13px;color:#547566;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">
+    Your Requested Appointment
+  </p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;color:#2b2b25;">
+    <tr>
+      <td style="padding:5px 0;width:110px;color:#547566;">Service</td>
+      <td style="padding:5px 0;font-weight:600;">{{ appt.service }}</td>
+    </tr>
+    <tr>
+      <td style="padding:5px 0;color:#547566;">Date</td>
+      <td style="padding:5px 0;font-weight:600;">{{ appt.preferred_date|date:"l, F j, Y" }}</td>
+    </tr>
+    <tr>
+      <td style="padding:5px 0;color:#547566;">Time</td>
+      <td style="padding:5px 0;font-weight:600;">{{ appt.preferred_time }}</td>
+    </tr>
+  </table>
+</div>
+
+<p style="margin:20px 0 0;font-size:14px;line-height:1.7;color:#3a3a32;">
+  Please note this is a <strong>request</strong> — our team will confirm the
+  final schedule with you by phone or email. If you need to make changes,
+  call us at <a href="tel:+97714017787" style="color:#1f4d3a;font-weight:600;">+977-1-4017787</a>.
+</p>
+
+<p style="margin:24px 0 0;font-size:14px;color:#3a3a32;">
+  We look forward to being part of your healing journey.<br><br>
+  With warm regards,<br>
+  <strong style="color:#1f4d3a;">Aastha Nature Cure Clinic Team</strong><br>
+  <span style="font-size:13px;color:#c9a876;">स्वस्थं जीवनम्</span>
+</p>
+{% endblock %}
